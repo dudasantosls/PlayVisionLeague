@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Play Vision League</title>
+
+    <link rel=""manifest" href="manifest.json">
+    <meta nome="theme-color" content="#101828"
+
+    <!-- CONEXÃO COM O CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CONFIGURAÇÃO DO PWA: depende do arquivo manifest.json -->
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO DO APLICATIVO -->
+    <header>
+        <h1>Play Vision League</h1>
+        <p>Sua competição em movimento, sua história em cada ângulo.</p>
+    </header>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#campeonatos">Campeonatos</a>
+        <a href="#equipes">Equipes</a>
+        <a href="#atletas">Atletas</a>
+        <a href="#partidas">Partidas</a>
+        <a href="#gravacao">Gravar</a>
+        <a href="#lances">Meus lances</a>
+    </nav>
+
+    <main>
+
+        <!-- 1ª SEÇÃO: PÁGINA INICIAL -->
+        <section id="inicio">
+            <h2>Bem-vindo ao Play Vision League</h2>
+
+            <p>
+                Uma plataforma que integra o gerenciamento
+                de campeonatos esportivos à gravação
+                inteligente dos melhores momentos das partidas.
+            </p>
+
+            <p>
+                Organize competições, acompanhe resultados,
+                registre gols, defesas e outras jogadas,
+                reunindo informações e momentos esportivos
+                em um único aplicativo.
+            </p>
+
+            <!-- CONJUNTO DE CARDS PRINCIPAIS -->
+            <div class="cartoes">
+
+                <!-- CARD 1: CAMPEONATOS -->
+                <div class="cartao">
+                    <img
+                        src="imagens/campeonatos.jpg"
+                        alt="Equipes disputando um campeonato esportivo">
+
+                    <h3>Campeonatos e classificações</h3>
+
+                    <p>
+                        Organize campeonatos, consulte regulamentos,
+                        acompanhe equipes, partidas, resultados
+                        e tabelas de classificação.
+                    </p>
+
+                    <a class="botao" href="#campeonatos">
+                        Acessar campeonatos
+                    </a>
+                </div>
+
+                <!-- CARD 2: GRAVAÇÃO DE LANCES -->
+                <div class="cartao">
+                    <img
+                        src="imagens/gravacao.jpg"
+                        alt="Profissional gravando uma partida esportiva">
+
+                    <h3>Gravação inteligente de lances</h3>
+
+                    <p>
+                        Registre gols, defesas e outras jogadas,
+                        gravando somente os momentos desejados,
+                        sem precisar armazenar partidas inteiras.
+                    </p>
+
+                    <a class="botao" href="#gravacao">
+                        Acessar câmera
+                    </a>
+                </div>
+
+                <!-- CARD 3: ATLETAS E MELHORES MOMENTOS -->
+                <div class="cartao">
+                    <img
+                        src="imagens/atletas.jpg"
+                        alt="Atleta participando de uma partida esportiva">
+
+                    <h3>Atletas e melhores momentos</h3>
+
+                    <p>
+                        Consulte informações dos atletas,
+                        acompanhe seu desempenho e encontre
+                        os vídeos dos momentos registrados
+                        durante as competições.
+                    </p>
+
+                    <a class="botao" href="#atletas">
+                        Consultar atletas
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2ª SEÇÃO: CADASTRO DE CAMPEONATOS -->
+        <section id="campeonatos">
+            <h2>Gerenciamento de campeonatos</h2>
+
+            <p>Cadastre e organize suas competições esportivas.</p>
+
+            <form id="formCampeonato">
+                <label for="nomeCampeonato">Nome do campeonato:</label>
+                <input
+                    type="text"
+                    id="nomeCampeonato"
+                    placeholder="Digite o nome do campeonato"
+                    required>
+
+                <label for="modalidade">Modalidade esportiva:</label>
+                <select id="modalidade" required>
+                    <option value="">Selecione a modalidade</option>
+                    <option value="Futsal">Futsal</option>
+                    <option value="Futebol">Futebol</option>
+                    <option value="Voleibol">Voleibol</option>
+                    <option value="Basquete">Basquete</option>
+                    <option value="Handebol">Handebol</option>
+                    <option value="Outra">Outra modalidade</option>
+                </select>
+
+                <label for="categoria">Categoria:</label>
+                <select id="categoria" required>
+                    <option value="">Selecione a categoria</option>
+                    <option value="Feminino">Feminino</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Misto">Misto</option>
+                </select>
+
+                <label for="localCampeonato">Local da competição:</label>
+                <input
+                    type="text"
+                    id="localCampeonato"
+                    placeholder="Informe o local"
+                    required>
+
+                <label for="dataInicio">Data de início:</label>
+                <input type="date" id="dataInicio" required>
+
+                <label for="regulamento">Regulamento:</label>
+                <textarea
+                    id="regulamento"
+                    rows="5"
+                    placeholder="Informe as regras do campeonato"></textarea>
+
+                <button type="submit">Cadastrar campeonato</button>
+            </form>
+
+            <!-- CAMPEONATOS CADASTRADOS -->
+            <h3>Campeonatos cadastrados</h3>
+
+            <div id="listaCampeonatos">
+                <p>Nenhum campeonato cadastrado.</p>
+            </div>
+        </section>
+
+        <!-- 3ª SEÇÃO: CADASTRO DE EQUIPES -->
+        <section id="equipes">
+            <h2>Cadastro de equipes</h2>
+
+            <form id="formEquipe">
+                <label for="campeonatoEquipe">Campeonato:</label>
+                <select id="campeonatoEquipe" required>
+                    <option value="">Selecione o campeonato</option>
+                </select>
+
+                <label for="nomeEquipe">Nome da equipe:</label>
+                <input
+                    type="text"
+                    id="nomeEquipe"
+                    placeholder="Digite o nome da equipe"
+                    required>
+
+                <label for="responsavelEquipe">Responsável pela equipe:</label>
+                <input
+                    type="text"
+                    id="responsavelEquipe"
+                    placeholder="Nome do responsável"
+                    required>
+
+                <label for="escudoEquipe">Escudo da equipe:</label>
+                <input
+                    type="file"
+                    id="escudoEquipe"
+                    accept="image/*">
+
+                <button type="submit">Cadastrar equipe</button>
+            </form>
+
+            <!-- EQUIPES CADASTRADAS -->
+            <h3>Equipes cadastradas</h3>
+
+            <div id="listaEquipes">
+                <p>Nenhuma equipe cadastrada.</p>
+            </div>
+        </section>
+
+        <!-- 4ª SEÇÃO: CADASTRO DE ATLETAS -->
+        <section id="atletas">
+            <h2>Cadastro de atletas</h2>
+
+            <form id="formAtleta">
+                <label for="nomeAtleta">Nome do atleta:</label>
+                <input
+                    type="text"
+                    id="nomeAtleta"
+                    placeholder="Digite o nome completo"
+                    required>
+
+                <label for="equipeAtleta">Equipe:</label>
+                <select id="equipeAtleta" required>
+                    <option value="">Selecione a equipe</option>
+                </select>
+
+                <label for="numeroCamisa">Número da camisa:</label>
+                <input
+                    type="number"
+                    id="numeroCamisa"
+                    min="0"
+                    max="99"
+                    required>
+
+                <label for="posicaoAtleta">Posição:</label>
+                <select id="posicaoAtleta" required>
+                    <option value="">Selecione a posição</option>
+                    <option value="Goleiro">Goleiro(a)</option>
+                    <option value="Fixo">Fixo(a)</option>
+                    <option value="Ala">Ala</option>
+                    <option value="Pivo">Pivô</option>
+                    <option value="Outra">Outra posição</option>
+                </select>
+
+                <label for="fotoAtleta">Fotografia do atleta:</label>
+                <input
+                    type="file"
+                    id="fotoAtleta"
+                    accept="image/*">
+
+                <button type="submit">Cadastrar atleta</button>
+            </form>
+
+            <!-- ATLETAS CADASTRADOS -->
+            <h3>Atletas cadastrados</h3>
+
+            <div id="listaAtletas">
+                <p>Nenhum atleta cadastrado.</p>
+            </div>
+        </section>
+
+        <!-- 5ª SEÇÃO: CADASTRO DE PARTIDAS -->
+        <section id="partidas">
+            <h2>Partidas e resultados</h2>
+
+            <form id="formPartida">
+                <label for="campeonatoPartida">Campeonato:</label>
+                <select id="campeonatoPartida" required>
+                    <option value="">Selecione o campeonato</option>
+                </select>
+
+                <label for="equipeA">Primeira equipe:</label>
+                <select id="equipeA" required>
+                    <option value="">Selecione a equipe</option>
+                </select>
+
+                <label for="equipeB">Segunda equipe:</label>
+                <select id="equipeB" required>
+                    <option value="">Selecione a equipe</option>
+                </select>
+
+                <label for="dataPartida">Data da partida:</label>
+                <input type="date" id="dataPartida" required>
+
+                <label for="horarioPartida">Horário:</label>
+                <input type="time" id="horarioPartida" required>
+
+                <button type="submit">Cadastrar partida</button>
+            </form>
+
+            <h3>Partidas cadastradas</h3>
+
+            <div id="listaPartidas">
+                <p>Nenhuma partida cadastrada.</p>
+            </div>
+
+            <!-- REGISTRO DE RESULTADOS -->
+            <h3>Registrar resultado</h3>
+
+            <form id="formResultado">
+                <label for="partidaResultado">Partida:</label>
+                <select id="partidaResultado" required>
+                    <option value="">Selecione a partida</option>
+                </select>
+
+                <div class="placar">
+                    <label for="golsEquipeA">Gols da primeira equipe:</label>
+                    <input
+                        type="number"
+                        id="golsEquipeA"
+                        min="0"
+                        required>
+
+                    <label for="golsEquipeB">Gols da segunda equipe:</label>
+                    <input
+                        type="number"
+                        id="golsEquipeB"
+                        min="0"
+                        required>
+                </div>
+
+                <button type="submit">Salvar resultado</button>
+            </form>
+        </section>
+
+        <!-- 6ª SEÇÃO: TABELA DE CLASSIFICAÇÃO -->
+        <section id="classificacao">
+            <h2>Tabela de classificação</h2>
+
+            <label for="campeonatoClassificacao">
+                Selecione o campeonato:
+            </label>
+            <select id="campeonatoClassificacao">
+                <option value="">Selecione o campeonato</option>
+            </select>
+
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Equipe</th>
+                            <th>PTS</th>
+                            <th>J</th>
+                            <th>V</th>
+                            <th>E</th>
+                            <th>D</th>
+                            <th>GP</th>
+                            <th>GC</th>
+                            <th>SG</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelaClassificacao">
+                        <tr>
+                            <td colspan="10">
+                                Nenhum resultado registrado.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>
+                PTS: Pontos | J: Jogos | V: Vitórias |
+                E: Empates | D: Derrotas |
+                GP: Gols pró | GC: Gols contra |
+                SG: Saldo de gols.
+            </p>
+        </section>
+
+        <!-- 7ª SEÇÃO: GRAVAÇÃO INTELIGENTE -->
+        <section id="gravacao">
+            <h2>Central de gravação</h2>
+
+            <p>
+                Registre apenas os momentos importantes
+                da partida, como gols, defesas e outras jogadas.
+            </p>
+
+            <label for="partidaGravacao">Selecione a partida:</label>
+            <select id="partidaGravacao">
+                <option value="">Selecione a partida</option>
+            </select>
+
+            <!-- ÁREA DE VISUALIZAÇÃO DA CÂMERA -->
+            <div class="camera">
+                <video id="camera" autoplay muted playsinline></video>
+
+                <p id="statusCamera">Câmera desligada.</p>
+
+                <button type="button" id="abrirCamera">
+                    Ativar câmera
+                </button>
+
+                <button type="button" id="gravarLance" disabled>
+                    Pressione para gravar
+                </button>
+
+                <button type="button" id="fecharCamera" disabled>
+                    Desligar câmera
+                </button>
+            </div>
+
+            <p>
+                Pressione e mantenha o botão de gravação
+                para registrar o lance. Solte o botão
+                quando a jogada terminar.
+            </p>
+
+            <!-- IDENTIFICAÇÃO DO LANCE GRAVADO -->
+            <h3>Identificar lance</h3>
+
+            <form id="formLance">
+                <label for="tipoLance">Tipo de lance:</label>
+                <select id="tipoLance" required>
+                    <option value="">Selecione o tipo de lance</option>
+                    <option value="Gol">Gol</option>
+                    <option value="Defesa">Defesa</option>
+                    <option value="Penalti">Pênalti</option>
+                    <option value="Assistencia">Assistência</option>
+                    <option value="Jogada">Jogada</option>
+                    <option value="Outro">Outro momento</option>
+                </select>
+
+                <label for="atletaLance">Atleta relacionado:</label>
+                <select id="atletaLance">
+                    <option value="">Selecione o atleta</option>
+                </select>
+
+                <label for="descricaoLance">Descrição do lance:</label>
+                <textarea
+                    id="descricaoLance"
+                    rows="3"
+                    placeholder="Descreva o momento registrado"></textarea>
+
+                <h3>Prévia da gravação</h3>
+
+                <video id="previaVideo" controls playsinline></video>
+
+                <button type="submit" id="salvarLance" disabled>
+                    Salvar lance
+                </button>
+            </form>
+        </section>
+
+        <!-- 8ª SEÇÃO: GALERIA DE VÍDEOS -->
+        <section id="lances">
+            <h2>Meus lances</h2>
+
+            <p>
+                Consulte os gols, defesas e demais
+                momentos registrados durante as partidas.
+            </p>
+
+            <label for="filtroLances">Filtrar por tipo de lance:</label>
+            <select id="filtroLances">
+                <option value="Todos">Todos os lances</option>
+                <option value="Gol">Gols</option>
+                <option value="Defesa">Defesas</option>
+                <option value="Penalti">Pênaltis</option>
+                <option value="Assistencia">Assistências</option>
+                <option value="Jogada">Jogadas</option>
+                <option value="Outro">Outros momentos</option>
+            </select>
+
+            <!-- VÍDEOS INSERIDOS POSTERIORMENTE PELO JAVASCRIPT -->
+            <div class="cartoes" id="listaLances">
+                <p>Nenhum lance registrado.</p>
+            </div>
+        </section>
+
+        <!-- 9ª SEÇÃO: EVOLUÇÕES FUTURAS -->
+        <section id="evolucoes">
+            <h2>Evoluções futuras</h2>
+
+            <p>
+                O Play Vision League possui uma proposta
+                de expansão tecnológica para oferecer
+                novos recursos aos seus usuários.
+            </p>
+
+            <ul>
+                <li>Gravação simultânea por múltiplas câmeras.</li>
+                <li>Sincronização de diferentes ângulos.</li>
+                <li>Captura dos segundos anteriores ao lance.</li>
+                <li>Cadastro e autenticação de usuários online.</li>
+                <li>Banco de dados compartilhado.</li>
+                <li>Armazenamento de vídeos na nuvem.</li>
+                <li>Prévia dos vídeos com marca-d'água.</li>
+                <li>Compra e comercialização de lances.</li>
+                <li>Planos gratuitos e profissionais.</li>
+                <li>Identificação de lances por inteligência artificial.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ DO APLICATIVO -->
+    <footer>
+        <h3>Play Vision League</h3>
+        <p>O esporte por todos os ângulos.</p>
+        <p>&copy; 2026 Play Vision League.</p>
+        <p>Projeto acadêmico de Programação Mobile.</p>
+    </footer>
+
+    <!-- CONEXÃO COM O JAVASCRIPT -->
+    <script src="script.js"></script>(
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("service-worker.js")
+                .then(() => console.log("Service Worker registrado"))
+                .catch(err => console.log(" Erro no SW:", err))
+        }
+    </script>
+
+</body>
+</html>
